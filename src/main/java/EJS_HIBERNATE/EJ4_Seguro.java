@@ -34,9 +34,9 @@ public class EJ4_Seguro {
     private Date fechaCreacion;
 
     @OneToMany(mappedBy = "seguro")
-    private List<AsistenciaMedica> asistencias = new ArrayList<>();
+    private List<EJ4_AsistenciaMedica> asistencias = new ArrayList<>();
 
-    public Seguro() {
+    public EJ4_Seguro() {
     }
 
     public Integer getIdSeguro() {
@@ -111,11 +111,11 @@ public class EJ4_Seguro {
         this.fechaCreacion = fechaCreacion;
     }
 
-    public List<AsistenciaMedica> getAsistencias() {
+    public List<EJ4_AsistenciaMedica> getAsistencias() {
         return asistencias;
     }
 
-    public void setAsistencias(List<AsistenciaMedica> asistencias) {
+    public void setAsistencias(List<EJ4_AsistenciaMedica> asistencias) {
         this.asistencias = asistencias;
     }
 

@@ -11,7 +11,7 @@
         <!-- URL de conexión (modificar el nombre de la base de datos
        si es necesario) -->
         <property name="hibernate.connection.url">
-            jdbc:mysql://localhost:3306/Colegio
+            jdbc:mysql://localhost:3306/aseguradora
         </property>
         <!-- Credenciales de acceso (sustituir por las
        correspondientes) -->
@@ -31,7 +31,7 @@
         </property>
 
         <!-- Registro de entidades -->
-        <mapping class="EJS_HIBERNATE.EJ2_Alumno"/>
-        <mapping class="EJS_HIBERNATE.EJ2_Cambio"/>
+        <mapping class="EJS_HIBERNATE.EJ4_AsistenciaMedica"/>
+        <mapping class="EJS_HIBERNATE.EJ4_Seguro"/>
     </session-factory>
 </hibernate-configuration>

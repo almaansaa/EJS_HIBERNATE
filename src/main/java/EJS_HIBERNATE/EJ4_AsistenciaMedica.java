@@ -13,10 +13,10 @@ import java.sql.Date;
 
 @Entity
 @Table(name = "asistencia_medica")
-// Extra fuera del PDF: @NamedQuery no aparece en UD03_Correspondencia_Objeto_Relacional
+// namedquery
 @NamedQuery(
         name = "grandesGastos",
-        query = "FROM AsistenciaMedica a WHERE a.coste >= 10000"
+        query = "FROM EJ4_AsistenciaMedica a WHERE a.coste >= 10000"
 )
 public class EJ4_AsistenciaMedica {
 
@@ -31,12 +31,9 @@ public class EJ4_AsistenciaMedica {
 
     @ManyToOne
     @JoinColumn(name = "idSeguro")
-    private Seguro seguro;
+    private EJ4_Seguro seguro;
 
-    public AsistenciaMedica(Date fecha, String descripcion, Double coste, EJ4_Seguro seguro) {
-    }
-
-    public AsistenciaMedica(Date fecha, String descripcion, Double coste, Seguro seguro) {
+    public EJ4_AsistenciaMedica(Date fecha, String descripcion, Double coste, EJ4_Seguro seguro) {
         this.fecha = fecha;
         this.descripcion = descripcion;
         this.coste = coste;
@@ -75,11 +72,11 @@ public class EJ4_AsistenciaMedica {
         this.coste = coste;
     }
 
-    public Seguro getSeguro() {
+    public EJ4_Seguro getSeguro() {
         return seguro;
     }
 
-    public void setSeguro(Seguro seguro) {
+    public void setSeguro(EJ4_Seguro seguro) {
         this.seguro = seguro;
     }
 

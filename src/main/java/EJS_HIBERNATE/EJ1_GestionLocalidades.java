@@ -11,12 +11,12 @@ import org.hibernate.query.Query;
 public class EJ1_GestionLocalidades {
 
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
+        Scanner sc = new Scanner(System.in);
         SessionFactory sf = HibernateUtil.getSessionFactory();
         int opcion = -1;
 
         while (opcion != 6) {
-            System.out.println("\n--- GESTION DE LOCALIDADES ---");
+            System.out.println("GESTION DE LOCALIDADES");
             System.out.println("1. Anadir una localidad");
             System.out.println("2. Consultar una localidad");
             System.out.println("3. Actualizar el censo");
@@ -24,40 +24,40 @@ public class EJ1_GestionLocalidades {
             System.out.println("5. Mostrar todas las localidades");
             System.out.println("6. Salir");
             System.out.print("Elige una opcion: ");
-            opcion = Integer.parseInt(scanner.nextLine());
+            opcion = sc.nextInt();
 
             if (opcion == 1) {
-                anadirLocalidad(sf, scanner);
+                anadirLocalidad(sf, sc);
             } else if (opcion == 2) {
-                consultarLocalidad(sf, scanner);
+                consultarLocalidad(sf, sc);
             } else if (opcion == 3) {
-                actualizarCenso(sf, scanner);
+                actualizarCenso(sf, sc);
             } else if (opcion == 4) {
-                eliminarLocalidad(sf, scanner);
+                eliminarLocalidad(sf, sc);
             } else if (opcion == 5) {
                 mostrarTodas(sf);
             } else if (opcion == 6) {
-                System.out.println("Saliendo...");
+                System.out.println("Has salido");
             } else {
-                System.out.println("Opcion no valida.");
+                System.out.println("Elige una opcion que aparezca en el menu");
             }
         }
 
         sf.close();
-        scanner.close();
+        sc.close();
     }
 
-    private static void anadirLocalidad(SessionFactory sf, Scanner scanner) {
-        System.out.print("Codigo de localidad (max 4 caracteres): ");
-        String codLoc = scanner.nextLine();
+    private static void anadirLocalidad(SessionFactory sf, Scanner sc) {
+        System.out.print("Codigo de localidad: ");
+        String codLoc = sc.nextLine();
         System.out.print("Nombre: ");
-        String nombre = scanner.nextLine();
+        String nombre = sc.nextLine();
         System.out.print("Censo: ");
-        Integer censo = Integer.parseInt(scanner.nextLine());
+        Integer censo = sc.nextInt();
         System.out.print("Habitantes: ");
-        Integer habitantes = Integer.parseInt(scanner.nextLine());
+        Integer habitantes = sc.nextInt();
         System.out.print("Nombre de provincia: ");
-        String nomProv = scanner.nextLine();
+        String nomProv = sc.nextLine();
 
         Session session = sf.openSession();
         Transaction tx = session.beginTransaction();
@@ -67,12 +67,12 @@ public class EJ1_GestionLocalidades {
 
         tx.commit();
         session.close();
-        System.out.println("Localidad anadida correctamente.");
+        System.out.println("Localidad añadida");
     }
 
-    private static void consultarLocalidad(SessionFactory sf, Scanner scanner) {
+    private static void consultarLocalidad(SessionFactory sf, Scanner sc) {
         System.out.print("Codigo de localidad: ");
-        String codLoc = scanner.nextLine();
+        String codLoc = sc.nextLine();
 
         Session session = sf.openSession();
         EJ1_Localidad localidad = session.get(EJ1_Localidad.class, codLoc);
@@ -80,17 +80,17 @@ public class EJ1_GestionLocalidades {
         if (localidad != null) {
             System.out.println(localidad);
         } else {
-            System.out.println("No existe ninguna localidad con ese codigo.");
+            System.out.println("No existe ninguna localidad con ese codigo");
         }
 
         session.close();
     }
 
-    private static void actualizarCenso(SessionFactory sf, Scanner scanner) {
+    private static void actualizarCenso(SessionFactory sf, Scanner sc) {
         System.out.print("Codigo de localidad: ");
-        String codLoc = scanner.nextLine();
+        String codLoc = sc.nextLine();
         System.out.print("Nuevo censo: ");
-        Integer nuevoCenso = Integer.parseInt(scanner.nextLine());
+        Integer nuevoCenso = sc.nextInt();
 
         Session session = sf.openSession();
         Transaction tx = session.beginTransaction();
@@ -98,18 +98,18 @@ public class EJ1_GestionLocalidades {
         EJ1_Localidad localidad = session.get(EJ1_Localidad.class, codLoc);
         if (localidad != null) {
             localidad.setCenso(nuevoCenso);
-            System.out.println("Censo actualizado correctamente.");
+            System.out.println("Censo actualizado");
         } else {
-            System.out.println("No existe ninguna localidad con ese codigo.");
+            System.out.println("No existe ninguna localidad con ese codigo");
         }
 
         tx.commit();
         session.close();
     }
 
-    private static void eliminarLocalidad(SessionFactory sf, Scanner scanner) {
+    private static void eliminarLocalidad(SessionFactory sf, Scanner sc) {
         System.out.print("Codigo de localidad: ");
-        String codLoc = scanner.nextLine();
+        String codLoc = sc.nextLine();
 
         Session session = sf.openSession();
         Transaction tx = session.beginTransaction();
@@ -117,7 +117,7 @@ public class EJ1_GestionLocalidades {
         EJ1_Localidad localidad = session.get(EJ1_Localidad.class, codLoc);
         if (localidad != null) {
             session.remove(localidad);
-            System.out.println("Localidad eliminada correctamente.");
+            System.out.println("Localidad eliminada");
         } else {
             System.out.println("No existe ninguna localidad con ese codigo.");
         }

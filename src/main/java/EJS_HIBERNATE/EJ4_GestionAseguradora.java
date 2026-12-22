@@ -11,75 +11,75 @@ import org.hibernate.query.Query;
 public class EJ4_GestionAseguradora {
 
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
+        Scanner sc = new Scanner(System.in);
         SessionFactory sf = HibernateUtil.getSessionFactory();
         int opcion = -1;
 
         while (opcion != 0) {
-            System.out.println("\n--- GESTION ASEGURADORA ---");
+            System.out.println("GESTION ASEGURADORA");
             System.out.println("1. Alta de asistencia medica");
             System.out.println("2. Listado de asistencias de un seguro");
-            System.out.println("3. Actualizacion del coste de una asistencia (+5%)");
+            System.out.println("3. Actualizacion del coste de una asistencia");
             System.out.println("4. Baja de una asistencia medica");
             System.out.println("5. Consultas");
             System.out.println("0. Salir");
             System.out.print("Elige una opcion: ");
-            opcion = Integer.parseInt(scanner.nextLine());
+            opcion = sc.nextInt();
 
             if (opcion == 1) {
-                altaAsistencia(sf, scanner);
+                altaAsistencia(sf, sc);
             } else if (opcion == 2) {
-                listadoAsistenciasSeguro(sf, scanner);
+                listadoAsistenciasSeguro(sf, sc);
             } else if (opcion == 3) {
-                actualizarCoste(sf, scanner);
+                actualizarCoste(sf, sc);
             } else if (opcion == 4) {
-                bajaAsistencia(sf, scanner);
+                bajaAsistencia(sf, sc);
             } else if (opcion == 5) {
-                menuConsultas(sf, scanner);
+                menuConsultas(sf, sc);
             }
         }
 
         sf.close();
-        scanner.close();
+        sc.close();
     }
 
-    private static void altaAsistencia(SessionFactory sf, Scanner scanner) {
+    private static void altaAsistencia(SessionFactory sf, Scanner sc) {
         System.out.print("ID del seguro: ");
-        Integer idSeguro = Integer.parseInt(scanner.nextLine());
+        Integer idSeguro = sc.nextInt();
 
         Session session = sf.openSession();
         Transaction tx = session.beginTransaction();
 
         EJ4_Seguro seguro = session.get(EJ4_Seguro.class, idSeguro);
         if (seguro == null) {
-            System.out.println("Seguro no encontrado.");
+            System.out.println("Seguro no encontrado");
             tx.commit();
             session.close();
             return;
         }
 
-        System.out.print("Fecha (YYYY-MM-DD): ");
-        Date fecha = Date.valueOf(scanner.nextLine());
+        System.out.print("Fecha: ");
+        Date fecha = Date.valueOf(sc.nextLine());
         System.out.print("Descripcion: ");
-        String descripcion = scanner.nextLine();
+        String descripcion = sc.nextLine();
         System.out.print("Coste: ");
-        Double coste = Double.parseDouble(scanner.nextLine());
+        Double coste = sc.nextDouble();
 
         EJ4_AsistenciaMedica asistencia = new EJ4_AsistenciaMedica(fecha, descripcion, coste, seguro);
         session.persist(asistencia);
 
         tx.commit();
         session.close();
-        System.out.println("Asistencia registrada correctamente.");
+        System.out.println("Asistencia registrada");
     }
 
-    private static void listadoAsistenciasSeguro(SessionFactory sf, Scanner scanner) {
+    private static void listadoAsistenciasSeguro(SessionFactory sf, Scanner sc) {
         System.out.print("ID del seguro: ");
-        Integer idSeguro = Integer.parseInt(scanner.nextLine());
+        Integer idSeguro = sc.nextInt();
 
         Session session = sf.openSession();
         Query<EJ4_AsistenciaMedica> query = session.createQuery(
-                "FROM AsistenciaMedica a WHERE a.seguro.idSeguro = :id",
+                "FROM EJ4_AsistenciaMedica a WHERE a.seguro.idSeguro = :id",
                 EJ4_AsistenciaMedica.class
         );
         query.setParameter("id", idSeguro);
@@ -91,9 +91,9 @@ public class EJ4_GestionAseguradora {
         session.close();
     }
 
-    private static void actualizarCoste(SessionFactory sf, Scanner scanner) {
+    private static void actualizarCoste(SessionFactory sf, Scanner sc) {
         System.out.print("ID de la asistencia: ");
-        Integer id = Integer.parseInt(scanner.nextLine());
+        Integer id = sc.nextInt();
 
         Session session = sf.openSession();
         Transaction tx = session.beginTransaction();
@@ -101,18 +101,18 @@ public class EJ4_GestionAseguradora {
         EJ4_AsistenciaMedica a = session.get(EJ4_AsistenciaMedica.class, id);
         if (a != null) {
             a.setCoste(a.getCoste() * 1.05);
-            System.out.println("Coste actualizado.");
+            System.out.println("Coste actualizado");
         } else {
-            System.out.println("Asistencia no encontrada.");
+            System.out.println("Asistencia no encontrada");
         }
 
         tx.commit();
         session.close();
     }
 
-    private static void bajaAsistencia(SessionFactory sf, Scanner scanner) {
+    private static void bajaAsistencia(SessionFactory sf, Scanner sc) {
         System.out.print("ID de la asistencia: ");
-        Integer id = Integer.parseInt(scanner.nextLine());
+        Integer id = sc.nextInt();
 
         Session session = sf.openSession();
         Transaction tx = session.beginTransaction();
@@ -120,18 +120,18 @@ public class EJ4_GestionAseguradora {
         EJ4_AsistenciaMedica a = session.get(EJ4_AsistenciaMedica.class, id);
         if (a != null) {
             session.remove(a);
-            System.out.println("Asistencia eliminada.");
+            System.out.println("Asistencia eliminada");
         } else {
-            System.out.println("Asistencia no encontrada.");
+            System.out.println("Asistencia no encontrada");
         }
 
         tx.commit();
         session.close();
     }
 
-    private static void menuConsultas(SessionFactory sf, Scanner scanner) {
+    private static void menuConsultas(SessionFactory sf, Scanner sc) {
         System.out.println("1-12 (elige consulta): ");
-        int c = Integer.parseInt(scanner.nextLine());
+        int c = sc.nextInt();
         Session session = sf.openSession();
 
         if (c == 1) {
@@ -141,21 +141,21 @@ public class EJ4_GestionAseguradora {
             }
         } else if (c == 2) {
             List<Object[]> filas = session.createQuery(
-                    "SELECT s.nif, s.nombre FROM Seguro s", Object[].class
+                    "SELECT s.nif, s.nombre FROM EJ4_Seguro s", Object[].class
             ).getResultList();
             for (Object[] fila : filas) {
                 System.out.println(fila[0] + " - " + fila[1]);
             }
         } else if (c == 3) {
             List<String> nifs = session.createQuery(
-                    "SELECT s.nif FROM Seguro s", String.class
+                    "SELECT s.nif FROM EJ4_Seguro s", String.class
             ).getResultList();
             for (String nif : nifs) {
                 System.out.println(nif);
             }
         } else if (c == 4) {
             Query<String> q = session.createQuery(
-                    "SELECT s.nif FROM Seguro s WHERE s.nombre = :nombre AND s.apellido1 = :ap1 AND s.apellido2 = :ap2",
+                    "SELECT s.nif FROM EJ4_Seguro s WHERE s.nombre = :nombre AND s.apellido1 = :ap1 AND s.apellido2 = :ap2",
                     String.class
             );
             q.setParameter("nombre", "Marcos");
@@ -163,7 +163,7 @@ public class EJ4_GestionAseguradora {
             q.setParameter("ap2", "Oltra");
             System.out.println("NIF: " + q.uniqueResult());
         } else if (c == 5) {
-            System.out.println("NamedQuery 'grandesGastos' definida en EJ4_AsistenciaMedica.");
+            System.out.println("grandesGastos está definido en el ej4 llamado AsistenciaMedica");
         } else if (c == 6) {
             List<EJ4_AsistenciaMedica> grandes = session.createNamedQuery("grandesGastos", EJ4_AsistenciaMedica.class)
                     .getResultList();
@@ -171,9 +171,9 @@ public class EJ4_GestionAseguradora {
                 System.out.println("ID: " + a.getIdAsistencia());
             }
         } else if (c == 7) {
-            // Extra fuera del PDF: parámetros posicionales (?1, ?2)
+            // parametros posicionales (?1, ?2)
             Query<Integer> q = session.createQuery(
-                    "SELECT a.idAsistencia FROM AsistenciaMedica a WHERE a.coste BETWEEN ?1 AND ?2",
+                    "SELECT a.idAsistencia FROM EJ4_AsistenciaMedica a WHERE a.coste BETWEEN ?1 AND ?2",
                     Integer.class
             );
             q.setParameter(1, 2000.0);
@@ -182,27 +182,27 @@ public class EJ4_GestionAseguradora {
                 System.out.println("ID: " + id);
             }
         } else if (c == 8) {
-            Double suma = session.createQuery("SELECT SUM(a.coste) FROM AsistenciaMedica a", Double.class)
+            Double suma = session.createQuery("SELECT SUM(a.coste) FROM EJ4_AsistenciaMedica a", Double.class)
                     .uniqueResult();
             System.out.println("Suma: " + suma);
         } else if (c == 9) {
-            Double media = session.createQuery("SELECT AVG(a.coste) FROM AsistenciaMedica a", Double.class)
+            Double media = session.createQuery("SELECT AVG(a.coste) FROM EJ4_AsistenciaMedica a", Double.class)
                     .uniqueResult();
             System.out.println("Media: " + media);
         } else if (c == 10) {
-            Long total = session.createQuery("SELECT COUNT(s) FROM Seguro s", Long.class)
+            Long total = session.createQuery("SELECT COUNT(s) FROM EJ4_Seguro s", Long.class)
                     .uniqueResult();
             System.out.println("Total seguros: " + total);
         } else if (c == 11) {
             List<Object[]> filas = session.createQuery(
-                    "SELECT s.idSeguro, COUNT(a) FROM Seguro s LEFT JOIN s.asistencias a GROUP BY s.idSeguro",
+                    "SELECT s.idSeguro, COUNT(a) FROM EJ4_Seguro s LEFT JOIN s.asistencias a GROUP BY s.idSeguro",
                     Object[].class
             ).getResultList();
             for (Object[] fila : filas) {
                 System.out.println("Seguro " + fila[0] + ": " + fila[1] + " asistencias");
             }
         } else if (c == 12) {
-            // Extra fuera del PDF: consulta SQL nativa
+            // consulta SQL nativa
             List<Object[]> filas = session.createNativeQuery("SELECT * FROM seguro", Object[].class)
                     .getResultList();
             for (Object[] fila : filas) {
